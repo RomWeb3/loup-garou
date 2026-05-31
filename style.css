@@ -1,0 +1,178 @@
+:root {
+  --bg: #1a1426;
+  --bg-2: #241a35;
+  --card: #2c2040;
+  --card-2: #362a4d;
+  --accent: #b388ff;
+  --accent-2: #7c4dff;
+  --text: #f2ecff;
+  --muted: #a395bd;
+  --danger: #ff5470;
+  --good: #4dd6a0;
+  --radius: 16px;
+  --shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: radial-gradient(circle at 50% -10%, #2a1f3d 0%, var(--bg) 55%);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+#app {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 20px 16px 48px;
+}
+
+/* ---------- Écrans ---------- */
+.screen { display: none; animation: fade 0.3s ease; }
+.screen.active { display: block; }
+@keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Accueil ---------- */
+.hero { text-align: center; margin: 18px 0 26px; }
+.moon { font-size: 56px; filter: drop-shadow(0 0 18px rgba(179, 136, 255, 0.5)); }
+h1 {
+  font-size: 38px; letter-spacing: 1px; margin-top: 6px;
+  background: linear-gradient(90deg, #d4bbff, #7c4dff);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.subtitle { color: var(--muted); font-size: 14px; }
+
+.card {
+  background: var(--card);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius);
+  padding: 18px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+.card h2 { font-size: 18px; margin-bottom: 4px; }
+.card h3 { font-size: 20px; margin-bottom: 8px; color: var(--accent); }
+.hint { color: var(--muted); font-size: 13px; margin-bottom: 12px; }
+.optional { color: var(--muted); font-weight: 400; font-size: 13px; }
+
+/* Stepper */
+.field { display: flex; justify-content: space-between; align-items: center; }
+.field > span { font-size: 16px; }
+.stepper { display: flex; align-items: center; gap: 14px; }
+.stepper button {
+  width: 42px; height: 42px; border-radius: 50%;
+  border: none; background: var(--accent-2); color: #fff;
+  font-size: 24px; line-height: 1; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.stepper button:active { transform: scale(0.92); }
+.stepper output { font-size: 26px; font-weight: 700; min-width: 38px; text-align: center; }
+
+/* Liste des rôles */
+.role-row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+.role-row:last-child { border-bottom: none; }
+.role-row .r-emoji { font-size: 24px; width: 30px; text-align: center; }
+.role-row .r-name { flex: 1; }
+.role-row .r-name b { display: block; font-size: 15px; }
+.role-row .r-name small { color: var(--muted); font-size: 12px; }
+.mini-stepper { display: flex; align-items: center; gap: 10px; }
+.mini-stepper button {
+  width: 30px; height: 30px; border-radius: 8px; border: none;
+  background: var(--card-2); color: var(--text); font-size: 18px; cursor: pointer;
+}
+.mini-stepper button:active { transform: scale(0.9); }
+.mini-stepper .count { min-width: 22px; text-align: center; font-weight: 700; }
+
+.totals {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+#totals-text { font-size: 17px; font-weight: 700; }
+#totals-text.ok { color: var(--good); }
+#totals-text.bad { color: var(--danger); }
+
+/* Noms */
+.name-input {
+  width: 100%; padding: 11px 14px; margin-bottom: 8px;
+  background: var(--bg-2); border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px; color: var(--text); font-size: 15px;
+}
+.name-input:focus { outline: none; border-color: var(--accent); }
+
+/* ---------- Boutons ---------- */
+button.primary {
+  background: linear-gradient(90deg, var(--accent-2), var(--accent));
+  color: #fff; border: none; border-radius: 12px;
+  padding: 14px 20px; font-size: 16px; font-weight: 600; cursor: pointer;
+}
+button.primary:disabled { opacity: 0.4; cursor: not-allowed; }
+button.primary:active:not(:disabled) { transform: scale(0.98); }
+button.ghost {
+  background: transparent; color: var(--muted);
+  border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 12px;
+  padding: 12px 16px; font-size: 14px; cursor: pointer;
+}
+button.ghost:active { transform: scale(0.98); }
+.big { width: 100%; padding: 16px; font-size: 17px; }
+#reset-roles { padding: 8px 12px; font-size: 12px; }
+
+/* ---------- Distribution ---------- */
+.deal-wrap { text-align: center; padding-top: 10px; }
+.deal-progress { color: var(--muted); font-size: 14px; margin-bottom: 6px; }
+.deal-name { font-size: 26px; margin-bottom: 20px; }
+
+.role-card {
+  border-radius: 22px; padding: 34px 24px; margin-bottom: 22px;
+  min-height: 340px; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; cursor: pointer;
+  box-shadow: var(--shadow); user-select: none;
+}
+.hidden-state {
+  background: linear-gradient(160deg, #3a2a5c, #241a35);
+  border: 2px dashed rgba(179, 136, 255, 0.4);
+}
+.card-back-moon { font-size: 70px; margin-bottom: 18px; }
+.card-back p { color: var(--text); font-size: 17px; margin-bottom: 6px; }
+.card-back strong { color: var(--accent); }
+.tap-hint { color: var(--muted); font-size: 13px; margin-top: 14px; }
+
+.revealed-state {
+  background: linear-gradient(160deg, var(--card-2), var(--card));
+  border: 2px solid var(--accent);
+  animation: pop 0.35s ease;
+}
+@keyframes pop { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.role-emoji { font-size: 84px; line-height: 1; margin-bottom: 12px; }
+.role-title { font-size: 30px; font-weight: 800; }
+.role-team {
+  display: inline-block; margin: 10px 0 4px; padding: 4px 14px;
+  border-radius: 999px; font-size: 13px; font-weight: 600;
+}
+.role-team.village { background: rgba(77, 214, 160, 0.15); color: var(--good); }
+.role-team.loups { background: rgba(255, 84, 112, 0.15); color: var(--danger); }
+.role-team.solo { background: rgba(179, 136, 255, 0.18); color: var(--accent); }
+.role-desc { color: var(--muted); font-size: 14px; margin-top: 12px; max-width: 320px; }
+
+/* ---------- Guide meneur ---------- */
+.game-header { display: flex; align-items: center; justify-content: space-between; margin: 14px 0 18px; }
+.game-header h2 { font-size: 22px; }
+.badge {
+  background: var(--accent-2); color: #fff; padding: 6px 14px;
+  border-radius: 999px; font-size: 13px; font-weight: 600;
+}
+.nav-row { display: flex; gap: 12px; margin-bottom: 16px; }
+.nav-row button { flex: 1; }
+#step-text { color: var(--text); font-size: 16px; }
+details summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+.roles-summary { list-style: none; margin-top: 12px; }
+.roles-summary li {
+  display: flex; align-items: center; gap: 10px;
+  padding: 6px 0; font-size: 15px;
+}
+.roles-summary li span.em { font-size: 20px; }
+.roles-summary li b { color: var(--accent); }

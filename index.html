@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1a1426" />
+  <title>🐺 Loup-Garou — Maître du jeu</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- ÉCRAN : ACCUEIL / CONFIGURATION -->
+    <section id="screen-setup" class="screen active">
+      <header class="hero">
+        <div class="moon">🌕</div>
+        <h1>Loup-Garou</h1>
+        <p class="subtitle">Maître du jeu de Thiercelieux</p>
+      </header>
+
+      <div class="card">
+        <label class="field">
+          <span>Nombre de joueurs</span>
+          <div class="stepper">
+            <button type="button" id="players-minus" aria-label="moins">−</button>
+            <output id="players-count">12</output>
+            <button type="button" id="players-plus" aria-label="plus">+</button>
+          </div>
+        </label>
+      </div>
+
+      <div class="card">
+        <h2>Composition</h2>
+        <p class="hint">Ajuste les rôles. Le total doit être égal au nombre de joueurs.</p>
+        <div id="roles-list"></div>
+        <div class="totals" id="totals">
+          <span id="totals-text">0 / 12</span>
+          <button type="button" id="reset-roles" class="ghost">Réinitialiser (12 joueurs)</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Noms des joueurs <span class="optional">(optionnel)</span></h2>
+        <p class="hint">Laisse vide pour utiliser « Joueur 1 », « Joueur 2 »…</p>
+        <div id="names-list"></div>
+      </div>
+
+      <button type="button" id="start-btn" class="primary big">Distribuer les rôles →</button>
+    </section>
+
+    <!-- ÉCRAN : DISTRIBUTION DES RÔLES -->
+    <section id="screen-deal" class="screen">
+      <div class="deal-wrap">
+        <p class="deal-progress" id="deal-progress"></p>
+        <h2 id="deal-name" class="deal-name"></h2>
+
+        <!-- Carte face cachée -->
+        <div id="card-hidden" class="role-card hidden-state">
+          <div class="card-back">
+            <div class="card-back-moon">🌙</div>
+            <p>Passe le téléphone à <strong id="deal-name-inline"></strong></p>
+            <p class="tap-hint">Touche pour révéler ton rôle</p>
+          </div>
+        </div>
+
+        <!-- Carte révélée -->
+        <div id="card-revealed" class="role-card revealed-state" hidden>
+          <div class="role-emoji" id="role-emoji">🐺</div>
+          <div class="role-title" id="role-title"></div>
+          <div class="role-team" id="role-team"></div>
+          <p class="role-desc" id="role-desc"></p>
+          <p class="tap-hint">Mémorise ton rôle, puis touche pour cacher</p>
+        </div>
+
+        <button type="button" id="deal-next" class="primary big" hidden>Joueur suivant →</button>
+      </div>
+    </section>
+
+    <!-- ÉCRAN : GUIDE DU MENEUR -->
+    <section id="screen-game" class="screen">
+      <header class="game-header">
+        <h2>Guide du meneur</h2>
+        <span class="badge" id="phase-badge">Première nuit</span>
+      </header>
+
+      <div class="card">
+        <h3 id="step-title"></h3>
+        <p id="step-text"></p>
+      </div>
+
+      <div class="nav-row">
+        <button type="button" id="step-prev" class="ghost">← Précédent</button>
+        <button type="button" id="step-next" class="primary">Suivant →</button>
+      </div>
+
+      <div class="card">
+        <details>
+          <summary>Voir tous les rôles en jeu</summary>
+          <ul id="game-roles-summary" class="roles-summary"></ul>
+        </details>
+      </div>
+
+      <button type="button" id="new-game" class="ghost big">Nouvelle partie</button>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
