@@ -1,0 +1,17 @@
+{
+  "name": "loup-garou",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Application maître du jeu pour le Loup-Garou de Thiercelieux",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "next": "14.2.5",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  }
+}
